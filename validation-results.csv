@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,525 input rows; remove 25 exact duplicates; quarantine 17 rows; retain 483 clean rows.,525 input; 25 exact duplicates removed; 17 quarantined; 483 clean rows.,PASS,quality-log.csv reconciliation; retail-sales-clean.csv contains 483 rows.
+T02,Missing or empty input,Missing/empty input is detected; processing stops and no clean output is produced.,Raised FileNotFoundError as expected: Input file is missing or empty: /mnt/data/task1_submission/definitely_missing_input.csv,PASS,Executed missing-path test; confirmed no output file was created.
+T03,Constraint violation,A row with invalid date and missing unit_price is quarantined and excluded from clean output.,Accepted=0; quarantined=1; reason=Invalid date and missing unit_price,PASS,Executed synthetic one-row CSV test; quarantined-records output contained the row and its combined reason.

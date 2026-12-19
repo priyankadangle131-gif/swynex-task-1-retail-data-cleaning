@@ -1,0 +1,15 @@
+metric,value,notes
+Input rows,525,Original supplied CSV; unchanged
+Exact duplicate rows removed,25,Kept first copy of each exact duplicate row
+Rows after exact duplicate removal,500,525 input rows minus 25 exact duplicates
+Duplicate order IDs inspected,25,25 IDs each appeared twice; paired rows were exact duplicates
+Invalid date rows after deduplication,10,Strict YYYY-MM-DD parsing; 10 rows invalid
+Missing unit_price rows after deduplication,8,8 rows missing unit_price
+Rows with both invalid date and missing price,1,Counted once in quarantine
+Rows quarantined,17,Union of invalid dates and missing prices
+Clean accepted rows,483,Rows remaining after duplicate removal and quarantine
+Returned rows in clean output,39,"Retained, but sales_amount set to 0"
+Non-returned rows in clean output,444,sales_amount = quantity * unit_price
+Total sales_amount,699180.0,Returned rows excluded from sales amount
+Category labels trimmed,8,Leading/trailing whitespace removed; case preserved
+Reconciliation check,525 = 25 + 17 + 483,Input = exact duplicates removed + quarantined + clean accepted
